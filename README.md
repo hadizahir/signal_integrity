@@ -26,6 +26,7 @@ python sine_fft_playground.py                                  # N=64, α = 1 an
 python sine_fft_playground.py --N 64 --alpha 1 1.3 2.5         # compare several α
 python sine_fft_playground.py --N 256 --alpha 10.5 --window hann --db
 python sine_fft_playground.py --alpha 3 3.5 --db --save leakage.png
+python sine_fft_playground.py --N 256 --alpha 10 10.5 --window both --db   # no window vs Hann, side by side
 ```
 
 | Option | Meaning | Default |
@@ -34,7 +35,7 @@ python sine_fft_playground.py --alpha 3 3.5 --db --save leakage.png
 | `--alpha` | record length in periods (one or more values) | 1.0 1.3 |
 | `--freq` | sine frequency | 1.0 |
 | `--amp` | sine amplitude | 1.0 |
-| `--window` | `none` or `hann` | none |
+| `--window` | `none`, `hann`, or `both` (side-by-side comparison) | none |
 | `--db` | amplitude in dB | off |
 | `--fmax` | show spectrum up to fmax × f | 5 |
 | `--save` | save the figure instead of showing it | – |
