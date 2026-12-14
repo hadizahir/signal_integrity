@@ -47,6 +47,18 @@ What to look for:
 - **Bin spacing is f/α:** a longer record gives finer bins. Increasing N at fixed α only raises the sampling rate.
 - **Hann window:** much less leakage far from the line, at the cost of a wider peak.
 
+## Square wave from harmonics, with random phases
+
+`square_from_harmonics.py` builds a 50 % duty-cycle square wave by adding its odd harmonics, 4/(nπ)·sin(2πnft + φₙ), one at a time (the inverse Fourier transform done by hand, as in Bogatin). It then gives each harmonic a random Gaussian phase φₙ ~ N(0, σ) to show how phase shapes the waveform.
+
+```bash
+python square_from_harmonics.py                                   # 15 harmonics, σ = 0, 10, 30, 90 degrees
+python square_from_harmonics.py --harmonics 25 --sigma 0 5 20 60 180
+python square_from_harmonics.py --seed 7 --save square            # saves square_buildup.png and square_phases.png
+```
+
+What to look for: the amplitude spectrum stays exactly 4/(nπ) for every σ, but the waveform loses its flat tops and sharp edges as the phases scatter, and its peaks grow. The phase carries the shape.
+
 ## Requirements
 
 ```bash
